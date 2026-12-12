@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SASA WORKS</title>
+<meta name="description" content="감열 프린터로 뽑아 쓰는 생활 도구 모음: PLANNER RECEIPT, LEDGER, RECEIPTS">
+<meta name="theme-color" content="#ececea">
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<style>
+@font-face{font-family:DM;src:url(https://cdn.jsdelivr.net/npm/@fontsource/departure-mono@5.2.2/files/departure-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:G11;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11.woff2) format("woff2")}
+@font-face{font-family:G11B;src:url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri11-Bold.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:#ececea;color:#111;font:15px/1.55 DM,G11,ui-monospace,monospace;display:flex;justify-content:center;align-items:flex-start;padding:max(32px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom))}
+@media (min-height:760px){body{align-items:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 영수증 종이: 아래쪽은 찢은 모양 */
+.paper{background:#fff;width:100%;max-width:380px;padding:36px 22px 34px;
+  --t:10px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--t)),95% 100%,90% calc(100% - var(--t)),85% 100%,80% calc(100% - var(--t)),75% 100%,70% calc(100% - var(--t)),65% 100%,60% calc(100% - var(--t)),55% 100%,50% calc(100% - var(--t)),45% 100%,40% calc(100% - var(--t)),35% 100%,30% calc(100% - var(--t)),25% 100%,20% calc(100% - var(--t)),15% 100%,10% calc(100% - var(--t)),5% 100%,0 calc(100% - var(--t)));
+  filter:drop-shadow(0 1px 0 #d4d4d0)}
+.c{text-align:center}
+h1{font:28px/1.05 DM,G11B,monospace;letter-spacing:.06em;margin:0 0 6px;font-weight:400;text-shadow:.6px 0 0 #111}
+.mute{color:#6b6b6b}
+.hr{border-top:1.5px dashed #111;margin:14px 0}
+.hr2{border-top:3px solid #111;margin:14px 0}
+.row{display:flex;justify-content:space-between;gap:8px}
+.cap{font-size:12px;color:#6b6b6b}
+
+ul{list-style:none;margin:6px 0 0;padding:0}
+li+li{border-top:1px dashed #c9c9c6}
+a.it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px;align-items:start;padding:13px 6px;color:#111;text-decoration:none;min-height:44px}
+a.it small{display:block;font-size:12.5px;color:#6b6b6b;margin-top:2px}
+a.it .n{color:#8a8a8a}
+a.it .ar{font-size:17px;line-height:1.3}
+a.it:hover,a.it:focus-visible{background:#111;color:#fff;outline:0}
+a.it:hover small,a.it:focus-visible small,a.it:hover .n,a.it:focus-visible .n{color:#c9c9c6}
+
+.bc{height:46px;margin:18px 14px 6px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px,#111 12px 13px,#fff 13px 16px)}
+.dig{text-align:center;letter-spacing:.55em;font-size:12px;margin-right:-.55em}
+footer{margin-top:16px;text-align:center;font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<main class="paper">
+  <h1 class="c">SASA WORKS</h1>
+  <div class="c">PRINTED THINGS FOR DAILY LIFE</div>
+  <div class="c mute" id="today">&nbsp;</div>
+  <div class="hr2"></div>
+  <div class="row cap"><span>NO. ITEM</span><span>GO</span></div>
+  <div class="hr" style="margin:6px 0 0"></div>
+  <ul id="list"></ul>
+  <div class="hr2"></div>
+  <div class="row"><span>ITEMS</span><span id="cnt"></span></div>
+  <div class="row"><span>PRINTER</span><span>DETONGER P1</span></div>
+  <div class="bc" aria-hidden="true"></div>
+  <div class="dig" id="dig" aria-hidden="true"></div>
+  <footer>
+    THANK YOU · KEEP THE RECEIPT<br>
+    <span class="mute"><span style="font-family:system-ui,sans-serif">©</span> <span id="yr">2026</span> SASA WORKS. ALL RIGHTS RESERVED.</span>
+  </footer>
+</main>
+
+<script>
+{
+  // 앱 목록: 새 앱을 만들면 여기에 한 줄 추가
+  const APPS = [
+    ['PLANNER RECEIPT', '하루 · 주간 · 한 달 플래너', '/planner-receipt/'],
+    ['LEDGER', '달력 가계부 · 지출 영수증', '/ledger/'],
+    ['RECEIPTS', '독서 카드 · 장보기 목록', '/receipt/'],
+  ];
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('list').innerHTML = APPS.map(([name, desc, href], i) =>
+    `<li><a class="it" href="${esc(href)}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span>${esc(name)}<small>${esc(desc)}</small></span><span class="ar" aria-hidden="true">→</span></a></li>`).join('');
+  document.getElementById('cnt').textContent = APPS.length;
+
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  document.getElementById('today').textContent = `${String(d.getFullYear()).slice(2)}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${DOW[d.getDay()]}`;
+  document.getElementById('dig').textContent = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
+  document.getElementById('yr').textContent = d.getFullYear() > 2026 ? `2026-${d.getFullYear()}` : '2026';
+}
+</script>
+</body>
+</html>
