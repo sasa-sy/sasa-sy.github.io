@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SASA WORKS</title>
-<meta name="description" content="감열 프린터로 뽑아 쓰는 생활 도구 모음: PLANNER RECEIPT, LEDGER, RECEIPTS">
+<meta name="description" content="감열 프린터로 뽑아 쓰는 생활 도구 모음: PLANNER RECEIPT, LEDGER, RECEIPTS, NAMES">
 <meta name="theme-color" content="#ececea">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="icon" href="icon-512.png" sizes="512x512">
@@ -76,6 +76,7 @@ footer{margin-top:16px;text-align:center;font-size:12px;line-height:1.7}
     ['PLANNER RECEIPT', '하루 · 주간 · 한 달 플래너', '/planner-receipt/'],
     ['LEDGER', '달력 가계부 · 지출 영수증', '/ledger/'],
     ['RECEIPTS', '독서 카드 · 장보기 목록', '/receipt/'],
+    ['NAMES', '캐릭터 작명 · 이름 조합', '/createname/'],
   ];
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   document.getElementById('list').innerHTML = APPS.map(([name, desc, href], i) =>
