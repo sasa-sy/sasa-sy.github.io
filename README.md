@@ -7,6 +7,7 @@ https://sasa-sy.github.io/
 `index.html`의 `APPS` 목록에 `[이름, 설명, 주소]` 한 줄 추가. 주소 대신 앱 목록을 넣으면 눌러서 펼치는 묶음이 된다.
 
 - PLANNER RECEIPT → /planner-receipt/
+- MY LEDGER → https://ledger-41d77.firebaseapp.com/
 - LEDGER → /ledger/
 - RECEIPTS → /receipt/
 - WRITING (묶음)
