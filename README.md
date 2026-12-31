@@ -8,6 +8,7 @@ https://sasa-sy.github.io/
 
 - PLANNER RECEIPT → /planner-receipt/
 - LEDGER → https://ledger-41d77.firebaseapp.com/
+- LEDGER (새 주소, 준비 중) → /my-ledger/ (빌드 결과물), 로그인 처리: /__/auth/, /__/firebase/
 - LEDGER PRINT → /ledger/
 - RECEIPTS → /receipt/
 - WRITING (묶음)
