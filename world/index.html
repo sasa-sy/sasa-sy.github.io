@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SASA WORLD</title>
+<meta name="claude:search" content="직접 만든 웹앱을 모은 첫 페이지. 도트 게임 지도에 앱이 국가로 있고 같은 종류끼리 한 대륙을 이룬다. 비행선을 타고 지도를 돌아다니며 국가를 눌러 입국하고, 여권에서 검색하고 도장을 모은다. 픽셀 아트 세계 지도, 앱 런처, 인터랙티브 랜딩 페이지.">
+<meta name="theme-color" content="#1e1e2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%238fd3ee' d='M0 0h16v16H0z'/%3E%3Cpath fill='%234c4f69' d='M4 2h7v1h2v3h1v5h-2v2H5v-2H2V5h2z'/%3E%3Cpath fill='%23cba6f7' d='M5 3h5v1h2v3h1v3H5v-1H3V6h2z'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SASA WORLD">
+<meta name="description" content="직접 만든 웹앱을 모은 도트 세계 지도">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="map" aria-hidden="true"></canvas>
+<div id="names"></div>
+<header><h1>SASA WORLD</h1><div><button id="sun" class="btn"></button><button id="book" class="btn" aria-expanded="false" aria-controls="pass">여권</button></div></header>
+<div id="zoom"><button class="btn" id="in" aria-label="확대">+</button><button class="btn" id="out" aria-label="축소">−</button></div>
+<p id="tip" class="box"></p>
+<section id="talk" class="box" hidden aria-live="polite">
+ <canvas id="shot" width="56" height="44" aria-hidden="true"></canvas>
+ <div><small id="land"></small><h2 id="name"></h2><p id="desc"></p></div>
+ <div class="act"><a class="btn go" id="go" href="#">입국하기</a><button class="btn" id="bye">닫기</button></div>
+</section>
+<div id="pass" hidden role="dialog" aria-modal="true" aria-label="여권">
+ <div id="bk"><div id="left" class="pg"></div><div id="right" class="pg"></div><div id="cover" aria-hidden="true"></div></div>
+ <nav><button class="btn" id="pv">이전</button><span id="no"></span><button class="btn" id="nx">다음</button><button class="btn" id="shut">닫기</button></nav>
+</div>
+<script src="world.js"></script>
+<script src="passport.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

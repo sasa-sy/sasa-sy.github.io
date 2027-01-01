@@ -14,3 +14,8 @@ https://sasa-sy.github.io/
   - NAMES → /createname/
   - TRAITS → /traits/
   - SYNONYMS → /synonym-note/
+
+## SASA WORLD (/world/)
+배포한 웹앱 전체를 모은 도트 세계 지도. 빌드 과정 없이 `world/`의 파일이 그대로 쓰인다.
+- 앱 추가: `world/world.js`의 `LANDS`에 한 줄, 세로 화면 위치는 `UP`에 추가. 도장 쪽을 나누려면 `world/passport.js`의 `PAGES`.
+- 글꼴: Galmuri11 (SIL OFL, `world/Galmuri-OFL.md`)
