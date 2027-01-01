@@ -1,4 +1,7 @@
 {
+// PC에서는 앱을 새 창으로 열어 지도를 남겨 둔다. ?desk는 윈도우 배경화면용: 아래쪽을 작업 표시줄만큼 띄운다.
+const desk=new URLSearchParams(location.search).has('desk');document.documentElement.classList.toggle('desk',desk);
+if(desk||matchMedia('(hover:hover) and (pointer:fine)').matches){const b=document.createElement('base');b.target='_blank';document.head.append(b)}
 const $=i=>document.getElementById(i),cv=$('map'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('sasaworld.'+k));localStorage.setItem('sasaworld.'+k,JSON.stringify(v))}catch{return null}};
 // 도장: {국가: 방문 날짜}. 예전 시안은 이름 배열로 저장했으므로 바꿔 읽는다.
@@ -19,7 +22,7 @@ const measure=()=>[...tags,...bigs].forEach(t=>{t.b.hidden=false;t.w=t.b.offsetW
 let vw,vh,dpr,z,tx=W/2,ty=H/2,tz,cx,cy,lo;const snap=v=>v<lo+.05?lo:Math.max(lo,Math.round(v*dpr)/dpr),clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function size(){vw=innerWidth;vh=innerHeight;dpr=Math.min(devicePixelRatio||1,3);cv.width=vw*dpr;cv.height=vh*dpr;const fit=Math.min(vw/W,vh/H);lo=TALL?fit:Math.max(1/dpr,Math.floor(fit*dpr)/dpr)}
 function bound(){const mx=Math.max(0,W/2-vw/z/2+46),my=Math.max(0,H/2-vh/z/2+60);tx=clamp(tx,W/2-mx,W/2+mx);ty=clamp(ty,H/2-my,H/2+my)}
-size();tz=TALL?lo:snap(Math.max(vw/W,vh/H*.94));cx=tx;cy=ty;z=calm?tz:tz*.55;
+size();tz=lo;cx=tx;cy=ty;z=calm?tz:tz*.55;
 addEventListener('resize',()=>{size();tz=snap(tz);bound()});
 const MAX=7;
 function zoomAt(f,px=vw/2,py=vh/2){const n=clamp(f,lo,MAX),wx=cx+(px-vw/2)/z,wy=cy+(py-vh/2)/z;tx=wx-(px-vw/2)/n;ty=wy-(py-vh/2)/n;tz=n;bound()}
