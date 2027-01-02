@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <script>try{if(localStorage.getItem('ledger-skin')==='paper')document.documentElement.dataset.skin='paper'}catch{}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <script type="module" crossorigin src="/my-ledger/assets/index-BztHnJGA.js"></script>
-  <link rel="stylesheet" crossorigin href="/my-ledger/assets/index-Bk9HZMMi.css">
+  <script type="module" crossorigin src="/my-ledger/assets/index-ClU26gHy.js"></script>
+  <link rel="stylesheet" crossorigin href="/my-ledger/assets/index-BaP_wlmg.css">
 <link rel="manifest" href="/my-ledger/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/my-ledger/registerSW.js"></script></head><body data-view="boot">
 <section id="gate"><a class="home" href="/" hidden>← SASA WORKS</a><img src="/my-ledger/icon-192.png" alt="" width="72" height="72"><h1>LEDGER</h1><div id="login"><p>로그인하면 폰과 PC에서 같은 기록을 볼 수 있어요.</p><button id="start"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.2 5.5-4.8 7.2l7.7 6C44.4 38 47 31.8 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6a14.5 14.5 0 0 1 0-9.2l-8-6.2a24 24 0 0 0 0 21.6l8-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>Google 계정으로 계속하기</button></div></section>
 <div class="top"><div class="wrap"><a class="home" href="/" hidden>← SASA WORKS</a><div class="month"><button id="prev" aria-label="이전 달">‹</button><h1 id="mon"></h1><button id="next" aria-label="다음 달">›</button><button id="today">오늘</button><button id="set">설정</button></div></div></div>
@@ -23,7 +23,7 @@
 <nav aria-label="화면"><div class="wrap"><button data-tab="cal">달력</button><button data-tab="list">내역</button><button data-tab="settle">정산</button><button data-tab="rep">매달</button><button class="go" id="add">적기</button></div></nav>
 <main class="wrap">
  <section id="cal" class="cal"><div class="grid" id="grid"></div><div id="panel"></div></section>
- <section id="list"><div class="tools"><input id="q" type="search" placeholder="가게, 분류, 메모 찾기" aria-label="내역 찾기"><fieldset class="pick" id="flt" aria-label="종류"><label><input type="radio" name="flt" id="f-all" value="" checked><span>전체</span></label><label><input type="radio" name="flt" id="f-exp" value="out"><span>쓴 돈</span></label><label><input type="radio" name="flt" id="f-inc" value="in"><span>번 돈</span></label></fieldset></div><div id="rows"></div></section>
+ <section id="list"><div class="tools"><input id="q" type="search" placeholder="가게, 분류, 메모 찾기" aria-label="내역 찾기"><fieldset class="pick" id="flt" aria-label="종류"><label><input type="radio" name="flt" id="f-all" value="" checked><span>전체</span></label><label><input type="radio" name="flt" id="f-exp" value="out"><span>쓴 돈</span></label><label><input type="radio" name="flt" id="f-card" value="카드"><span>카드</span></label><label><input type="radio" name="flt" id="f-bank" value="계좌"><span>계좌</span></label><label><input type="radio" name="flt" id="f-inc" value="in"><span>번 돈</span></label></fieldset></div><div id="rows"></div></section>
  <section id="settle"></section>
  <section id="rep"></section>
 </main>
@@ -34,7 +34,7 @@
  <div class="pick" id="quick"></div>
  <label><span id="nameL">어디에 썼나요</span><input id="name" maxlength="60" list="names"><datalist id="names"></datalist></label>
  <div class="f">분류<fieldset class="pick" id="cats" aria-label="분류"></fieldset></div>
- <div class="half"><label class="f"><span>날짜</span><input id="date" type="date"></label><label class="f" id="payW">결제<select id="pay"><option>카드</option><option>체크카드</option><option>현금</option><option>계좌이체</option></select></label><label class="f" id="taxW">떼는 세금<select id="tax"><option value="0">없음</option><option value="3">3%</option><option value="3.3">3.3%</option></select></label></div>
+ <div class="half"><label class="f"><span>날짜</span><input id="date" type="date"></label><label class="f" id="payW">결제<select id="pay"><option>카드</option><option>계좌</option><option>현금</option></select></label><label class="f" id="taxW">떼는 세금<select id="tax"><option value="0">없음</option><option value="3">3%</option><option value="3.3">3.3%</option></select></label></div>
  <div class="f" id="modeW">반복<fieldset class="pick" id="modes" aria-label="반복"></fieldset></div>
  <div class="f" id="scopeW">어디까지 바꿀까요<fieldset class="pick" id="scopes" aria-label="적용 범위"></fieldset></div>
  <label class="check" id="varyW"><input id="vary" type="checkbox">달마다 금액이 조금씩 달라요</label>
@@ -50,22 +50,28 @@
 <span><svg viewBox="0 0 120 76" aria-hidden="true"><rect width="120" height="76" fill="#fff"/><rect x="10" y="10" width="46" height="8" rx="2" fill="#222"/><rect x="10" y="24" width="100" height="5" rx="2.5" fill="#efefef"/><rect x="10" y="24" width="56" height="5" rx="2.5" fill="#7c6cf2"/><rect x="10" y="38" width="100" height="28" rx="5" fill="#f1f1f1"/><path d="M17 52h86" stroke="#ddd"/><circle cx="19" cy="45" r="2.5" fill="#ef7d2f"/><circle cx="19" cy="59" r="2.5" fill="#3a7bd5"/></svg>plotter 기본</span></label><label><input type="radio" name="skin" id="skin-b" value="paper"><span><svg viewBox="0 0 120 76" aria-hidden="true"><rect width="120" height="76" fill="#fdfdfc"/><path d="M0 12h120M0 24h120M12 0v32M24 0v32M36 0v32M48 0v32M60 0v32M72 0v32M84 0v32M96 0v32M108 0v32" stroke="#ececea"/><rect x="10" y="9" width="46" height="8" fill="#1b1b1b"/><rect x="10" y="24" width="100" height="4" fill="#dcdcd9"/><rect x="10" y="24" width="56" height="4" fill="#1b1b1b"/><path d="M10 38h100v28H10zM10 52h100M30 38v28M50 38v28M70 38v28M90 38v28" fill="none" stroke="#c9c9c5"/><circle cx="20" cy="45" r="2.5" fill="#cf3a05"/></svg>종이 속지</span></label></fieldset></div>
  <p class="mute">고르면 바로 바뀌고, 이 기기에서 기억해요.</p>
  <div class="head"><div><h3>엑셀로 가져오기</h3><p class="mute">카드사나 은행에서 받은 이용 내역 파일을 넣어요.</p><p id="xErr" role="alert"></p></div><label class="file line">파일 고르기<input type="file" id="xls" accept=".xlsx,.xls,.csv,.htm,.html" aria-label="이용 내역 파일 고르기"></label></div>
- <div class="head"><div><h3>결제 알림 받기</h3><p class="mute">아이폰 단축어로 카드 알림을 보내요.</p></div><button type="button" class="line" id="kOpen">설정하기</button></div>
+ <div class="head"><div><h3>결제 알림 받기</h3><p class="mute">아이폰 단축어로 카드와 은행 알림을 보내요.</p></div><button type="button" class="line" id="kOpen">설정하기</button></div>
  <div id="acc" class="head" hidden><div><h3>구글 계정</h3><p class="mute" id="mail"></p></div><button type="button" class="line" id="out">로그아웃</button></div>
 </form></dialog>
 <dialog id="idlg" aria-labelledby="it"><form method="dialog">
- <div class="head"><h2 id="it">확인할 결제</h2><button class="line">닫기</button></div>
+ <div class="head"><h2 id="it">확인할 내역</h2><button class="line">닫기</button></div>
  <div id="inRows"></div>
  <details id="pasteW"><summary>문자나 알림 붙여 넣기</summary><label>한꺼번에 붙여 넣을 때는 한 건씩 빈 줄로 띄워 주세요.<textarea id="paste" rows="5"></textarea></label><button type="button" class="line" id="read">읽기</button></details>
  <div class="end"><button type="button" class="go" id="inAll">모두 넣기</button></div>
 </form></dialog>
+<dialog id="bdlg" aria-labelledby="bt"><form method="dialog">
+ <div class="head"><h2 id="bt">오류 보고</h2><button class="line">닫기</button></div>
+ <p class="mute">복사해서 Claude에 붙여 넣으면 이 알림을 읽도록 고칠 수 있어요. 이름처럼 남기고 싶지 않은 내용은 지우고, '맞는 내용'을 적어 주세요.</p>
+ <textarea id="bugT" rows="12" aria-label="오류 보고 내용"></textarea>
+ <div class="end"><button type="button" class="go" id="bugC">복사</button></div>
+</form></dialog>
 <dialog id="kdlg" aria-labelledby="kt"><form method="dialog">
  <div class="head"><h2 id="kt">결제 알림 받기</h2><button class="line">닫기</button></div>
- <div id="kOff"><p>아이폰 단축어가 카드 알림을 보낼 내 전용 주소를 만들어요.</p><button type="button" class="go" id="kMake">주소 만들기</button></div>
+ <div id="kOff"><p>아이폰 단축어가 카드와 은행 알림을 보낼 내 전용 주소를 만들어요.</p><button type="button" class="go" id="kMake">주소 만들기</button></div>
  <div id="kOn"><label>내 전용 주소<input id="kUrl" readonly></label><button type="button" class="line" id="kCopy">주소 복사</button>
  <p class="mute">이 주소를 아는 사람은 결제 알림을 넣을 수 있어요. 내 기록을 볼 수는 없지만, 다른 사람에게 알려주지 마세요.</p>
  <h3>아이폰 단축어에 넣을 값</h3>
- <ol><li>단축어 앱에서 새 단축어를 만들고 이름을 <b>가계부로 보내기</b>로 지어요.</li><li><b>URL 콘텐츠 가져오기</b> 동작을 넣고 위 주소를 붙여 넣어요.</li><li>방법은 <b>POST</b>, 요청 본문은 <b>JSON</b>으로 골라요.</li><li><b>사전</b> 필드 <code>fields</code>를 넣고, 그 안에 <b>사전</b> <code>text</code>, 다시 그 안에 <b>텍스트</b> <code>stringValue</code>를 넣어요.</li><li><code>stringValue</code> 값으로 <b>단축어 입력</b>을 골라요.</li><li>자동화 탭에서 카드사 앱의 알림을 받을 때 실행되게 하고, 알림의 <b>제목과 내용</b>을 이 단축어에 넘겨요.</li></ol>
+ <ol><li>단축어 앱에서 새 단축어를 만들고 이름을 <b>가계부로 보내기</b>로 지어요.</li><li><b>URL 콘텐츠 가져오기</b> 동작을 넣고 위 주소를 붙여 넣어요.</li><li>방법은 <b>POST</b>, 요청 본문은 <b>JSON</b>으로 골라요.</li><li><b>사전</b> 필드 <code>fields</code>를 넣고, 그 안에 <b>사전</b> <code>text</code>, 다시 그 안에 <b>텍스트</b> <code>stringValue</code>를 넣어요.</li><li><code>stringValue</code> 값으로 <b>단축어 입력</b>을 골라요.</li><li>자동화 탭에서 카드사나 은행 앱의 알림을 받을 때 실행되게 하고, 알림의 <b>제목과 내용</b>을 이 단축어에 넘겨요.</li></ol>
  <button type="button" class="line o" id="kDrop">주소 없애기</button></div>
  <p id="kErr" role="alert"></p>
 </form></dialog>
